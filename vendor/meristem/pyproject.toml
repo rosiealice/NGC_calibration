@@ -1,0 +1,63 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "meristem"
+dynamic = ["version"]
+description = "Parameter ensemble and job tooling for land surface models"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+requires-python = ">=3.12"
+dependencies = [
+"xarray",
+"numpy",
+"SALib",
+"scipy>=1.15",
+"pandas",
+"pyyaml",
+"jinja2",
+"tqdm",
+"netcdf4",
+"matplotlib",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "pytest-cov", "pytest-mock", "black", "pylint"]
+
+[project.scripts]
+meristem = "meristem.cli:main"
+
+[tool.setuptools.dynamic]
+version = {attr = "meristem.__version__"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+"meristem.run" = ["templates/*.txt"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-m 'not pbs'"
+markers = [
+    "slow: marks tests as slow (deselect with '-m \"not slow\"')",
+    "pbs: requires a PBS scheduler (qsub); skipped by default",
+    "e2e: end-to-end with fake PBS/CIME; runs locally in seconds",
+]
+
+[tool.pylint.main]
+source-roots = ["src"]
+
+[tool.pylint."tests/paramgen/conftest.py"]
+disable = ["redefined-outer-name", "too-many-lines"]
+
+[tool.pylint."tests/paramgen/test_diagnostics.py"]
+disable = ["wrong-import-order", "wrong-import-position"]
+
+[tool.pylint."tests/*.py"]
+disable = ["too-many-arguments", "too-many-positional-arguments", "duplicate-code"]
+
+[tool.black]
+target-version = ["py312"]
+line-length = 88

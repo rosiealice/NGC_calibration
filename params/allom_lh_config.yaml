@@ -1,0 +1,7 @@
+ensemble_type: LatinHypercube
+param_dir: allom_param_dir
+default_param_file: default_fates_param.json
+ensemble_dir: ensemble_allom
+file_prefix: ngc_allom
+ensemble_members: 15
+seed: 20261212
